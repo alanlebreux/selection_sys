@@ -13,17 +13,6 @@ map<string, long> SelectionSystem::gale_shapley() const{
     map<string, long> results;
     map<long, Student> copy_students = students; //Copy for updating results on students
 
-    try{
-        if (students.size() != trainings.size()){
-            throw invalid_argument("Gale-Shapley only works on same-size sets");
-        }
-    }
-    catch (string &e){
-        cerr << "Gale-Shapley only works on same-size sets" << endl;
-        return results;
-    }
-
-
     //At the beginning, no one is assigned to a couple
     bool all_assigned;
     Student current_student;
