@@ -3,11 +3,9 @@ Simple model giving academical training positions to students based on standard 
 
 This project is an implementation of a selection algorithm for students and trainings post-high school. This project is inspired by French selection system Parcoursup (successor of "Admission Post-Bac") who uses Gale-Shapley's algorithm to aim the same goals as this project. 
 
-Parcoursup's database and criterions are more elaborated than this project, but social criterions and the opacity of the implementation of the selection algorithm have been under heavy criticizing from the government's political opposition and from the students themselves since its creation in 2018. However, contrary to the global belief, the code and documentation linked to Parcoursup's algorithms are open-source, available in this GitHub project: https://gitlab.mim-libre.fr/parcoursup/algorithmes-de-parcoursup
+Parcoursup's database and criterions are more elaborated than this project, but social criterions and the opacity of the implementation of the selection algorithm have been under heavy criticizing from the government's political opposition and from the students themselves since its creation in 2018. However, contrary to the public opinion, the whole code and the related documentation linked to Parcoursup's algorithms are open-source, and are available in this GitHub project: https://gitlab.mim-libre.fr/parcoursup/algorithmes-de-parcoursup
 
-Thus, this project aims to build a simple model based on social criterions (selection system based only on the grades of the student, behavior penalties, knowledge of personal issues unrelated to school,...) that neglect the actual (as of 2024) context in universities (limited availability in training due to the high number of candidates, lack of financial investment in research and university training, etc). The project also aims to analyze the way the Gale-Shapley is implemented, as there is optimality only on one side for the employers (i.e the university trainings in Parcoursup's scheme) but not for the candidates who can choose (i.e, the students).
-
-This is the second C++ project of its creator (Alan Lebreux, 2024).
+Thus, this project aims to build a simple model based on social criterions (selection system based only on the grades of the student, behavior penalties, knowledge of personal issues unrelated to school,...) that neglect the actual (as of 2026) context in universities (limited availability in training due to the high number of candidates, lack of financial investment in research and university training, etc). The project also aims to analyze the way the Gale-Shapley is implemented, as there is optimality only on one side for the employers (i.e the university trainings in Parcoursup's scheme) but not for the candidates who can choose (i.e, the students).
 
 To build to the project, go to the build directory:
 
@@ -36,7 +34,7 @@ A UML file is present in the uml folder and generated using PlantUML for better 
 
 # Current state of the project
 
-The Gale-Shapley's algorithm runs on a toy example that can be found on the French Wikipedia's webpage that describes the algorithm, in the section "Optimalité de la solution". Please run
+The Gale-Shapley's algorithm runs on a toy example that can be found on the French Wikipedia's webpage that describes the algorithm (https://fr.wikipedia.org/wiki/Algorithme_de_Gale_et_Shapley), in "Optimalité de la solution" section. Please run
 
 ```
 ./test_selection_system
@@ -44,6 +42,13 @@ The Gale-Shapley's algorithm runs on a toy example that can be found on the Fren
 
 to observe this behavior.
 
-Further toy and more complex examples will be produced. The first goal is to study and display differences in the produced solutions depending on the roles of the actors (students and trainings) in Gale-Shapley's algorithm. The next step is to study the Parcoursup documentation to establish the additional constraints that the algorithm takes into account (such as the student's location prior to entering university, his/her financial situation, personal issues, ...). In the long term, a user interface that allows better input integration in the selection system and better data visualisation may be explored for this project.
+# Future improvements
 
+- Further toy and more complex examples will be produced. The first goal is to study and display differences in the produced solutions depending on the roles of the actors (students and trainings) in Gale-Shapley's algorithm. The next step is to study the Parcoursup documentation to establish the additional constraints that the algorithm takes into account (such as the student's location prior to entering university, his/her financial situation, personal issues, ...). In the long term, a user interface that allows better input integration in the selection system and better data visualisation may be explored for this project.
+
+- In the context of selection for university training, we expect that the total number of students $N_{S}$ and the total availability at university $N_{U}$ for a country is not the same : $N_{S} \neq N_{U}$ which means that further improvements should be made for the Gale-Shapley algorithm to be applied for this problem.
+
+- Parcoursup's implmentation of the Gale-Shapley algorithm take into account further constaints related to the problem to solve. This includes scholarship quotas, geographic quotas (mobility), residential program spots and dynamic evolution of the problem from one day to another given that candidates get to take a decision (acceptance of a proposal, therefore giving up on other ones, or not making a choice on the platform, ...) among the proposals Parcoursup gives to them. Therefore, the situation for candidates who didn't get a proposal for an university training evolves depending on the choice made by other candidates.
+
+- The current political discussions ongoing in France suggest that Parcoursup may evolve drastically or be suppressed in 2028 (article in French : https://www.planetegrandesecoles.com/fin-de-parcoursup). To this day (December 2026) we do not know yet whether future tools will implement Gale-Shapley's algorithm.
 

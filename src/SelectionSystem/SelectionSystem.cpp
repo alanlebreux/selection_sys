@@ -73,7 +73,7 @@ map<string, long> SelectionSystem::gale_shapley() const{
     }
 
     //Display results
-    cout << "Assigning results between students and trainings:" <<endl;
+    cout << "Assigning results between students and trainings:" << endl;
     for (auto &result : results){
         cout << "Training " << result.first << " assigned to student " << result.second << endl;
     }
